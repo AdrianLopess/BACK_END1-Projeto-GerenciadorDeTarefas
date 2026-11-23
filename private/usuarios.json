@@ -1,0 +1,24 @@
+{
+    "1":{"nome": "Adrian", "email": "adrian@gmail.com", "senha": "Adrian1", "foto": "default.png",
+        "tarefas":{
+            "1":{
+                "nome": "terminar o trabalho",
+                "descricao": "terminar o trabalho de back-end I",
+                "prioridade": "alta",
+                "prazo": "2026-11-30"
+            },
+            "2":{
+                "nome": "terminar o trabalho",
+                "descricao": "terminar o trabalho de IOT",
+                "prioridade": "alta",
+                "prazo": "2026-11-24"
+            },
+            "3":{
+                "nome": "terminar",
+                "descricao": "terminar o trabalho de front",
+                "prioridade": "alta",
+                "prazo": "2026-12-04"
+            }
+        }
+    }
+}
