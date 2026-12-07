@@ -34,7 +34,7 @@ const imprimePagina = () => {
     alterarTema(temaInicial);
 
     headerIcon = document.createElement("div");
-    headerIcon.id= "logout";
+    headerIcon.id = "logout";
     header.append(headerIcon);
 
     main.append(form());
@@ -108,6 +108,17 @@ const imprimeTarefas = () => {
                         if (element.situacao == "concluida") {
                             div.classList.add("concluida");
                             div.classList.add(`${element.prioridade}`);
+                            divSpan = document.createElement("div");
+                            let button = document.createElement("a");
+                            button.href = "#";
+                            button.classList.add("excluir")
+                            button.textContent = "Excluir";
+                            divSpan.append(button);
+                            div.append(divSpan);
+                            button.addEventListener("click", (e) => {
+                                e.preventDefault();
+                                excluirTarefa(element);
+                            })
                         } else {
                             div.classList.add("pendente");
                             div.classList.add(`${element.prioridade}`);
@@ -281,7 +292,7 @@ const concluirTarefa = async (item) => {
         .catch((erro) => {
             console.error(erro);
         })
-        .finally(()=>{
+        .finally(() => {
             imprimeTarefas();
         })
 }
@@ -308,7 +319,7 @@ const excluirTarefa = async (item) => {
         .catch((erro) => {
             console.error(erro);
         })
-        .finally(()=>{
+        .finally(() => {
             imprimeTarefas();
         })
 }
@@ -331,43 +342,56 @@ const imprimeHeader = () => {
 
     div = document.querySelector("#logout");
     span = document.createElement("span");
-    span.id ="logoutIcon";
+    span.id = "logoutIcon";
     span.textContent = "Encerrar Sessão"
     div.append(span);
 
     div.addEventListener('click', (e) => {
         e.preventDefault();
         fetch("../php/logout.php")
-        .then((resposta)=>{
-            if(!resposta.ok){
-                throw new Error("Erro HTTP: "+resposta.mensagem);
-            }
-            return resposta.text();
-        })
-        .then((texto)=>{
-            console.log("Resposta do PHP: ",texto);
-            const resposta = JSON.parse(texto);
-            console.log(resposta);
-            if(resposta.sucesso){
-                window.location.href= "../index.html";
-            }
-        })
-        .catch((erro)=>{
-            console.error(erro);
-        })
+            .then((resposta) => {
+                if (!resposta.ok) {
+                    throw new Error("Erro HTTP: " + resposta.mensagem);
+                }
+                return resposta.text();
+            })
+            .then((texto) => {
+                console.log("Resposta do PHP: ", texto);
+                const resposta = JSON.parse(texto);
+                console.log(resposta);
+                if (resposta.sucesso) {
+                    window.location.href = "../index.html";
+                }
+            })
+            .catch((erro) => {
+                console.error(erro);
+            })
     })
-    
+
 }
 const verificarSessao = async () => {
     const resposta = await fetch("../php/verificarSessao.php", {
         credentials: "same-origin"
     })
-    if (!resposta.ok) {
-        window.location.href = "../index.html";
-        return;
-    }
-    const dados = await resposta.json();
-    document.querySelector("#userName").textContent = "Olá, " + dados.usuario + "!";
+        .then((resposta) => {
+            if (!resposta.ok) {
+                throw new Error("Erro HTTP: " + resposta.status);
+            }
+            return resposta.text();
+
+        })
+        .then((texto) => {
+            console.log("Resposta do PHP: ", texto);
+            const dados = JSON.parse(resposta);
+            if (resposta.sucesso) {
+                document.querySelector("#userName").textContent = "Olá, " + dados.usuario + "!";
+                return;
+            }
+            window.location.href = "../index.html";
+        })
+        .catch((erro)=>{
+            console.error(erro);
+        })
 }
 const alterarTema = (tema) => {
     document.body.classList.toggle("dark", tema === "escuro");
