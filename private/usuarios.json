@@ -1,24 +1,90 @@
 {
-    "1":{"nome": "Adrian", "email": "adrian@gmail.com", "senha": "Adrian1", "foto": "default.png",
-        "tarefas":{
-            "1":{
-                "nome": "terminar o trabalho",
-                "descricao": "terminar o trabalho de back-end I",
-                "prioridade": "alta",
-                "prazo": "2026-11-30"
-            },
-            "2":{
-                "nome": "terminar o trabalho",
-                "descricao": "terminar o trabalho de IOT",
-                "prioridade": "alta",
-                "prazo": "2026-11-24"
-            },
-            "3":{
-                "nome": "terminar",
-                "descricao": "terminar o trabalho de front",
-                "prioridade": "alta",
-                "prazo": "2026-12-04"
-            }
+    "usuarios": [
+        {
+            "id": 1,
+            "nome": "adrian",
+            "email": "adrian11f1d@gmail.com",
+            "senha": "$2y$10$YOsTF4TVJXZrb3VEchpxCudNaTgtcG\/j3E.GOohEUS5yceI0d321e",
+            "tarefas": []
+        },
+        {
+            "id": 2,
+            "nome": "adrian",
+            "email": "adrian111f1d@gmail.com",
+            "senha": "$2y$10$E93S0APt00KVY\/CZR8ub8e0K64CRDjYzaYK6aMx4aSomTqin0RDhu",
+            "tarefas": [
+                {
+                    "id": 1,
+                    "nome": "estudar",
+                    "descricao": "fsf",
+                    "prioridade": "baixa",
+                    "prazo": "2026-12-22",
+                    "situacao": "concluida"
+                },
+                {
+                    "id": 2,
+                    "nome": "fsf",
+                    "descricao": "informatica",
+                    "prioridade": "baixa",
+                    "prazo": "2027-01-05",
+                    "situacao": "concluida"
+                },
+                {
+                    "id": 3,
+                    "nome": "fdsf",
+                    "descricao": "fasdf",
+                    "prioridade": "baixa",
+                    "prazo": "2026-12-29",
+                    "situacao": "concluida"
+                }
+            ]
+        },
+        {
+            "id": 3,
+            "nome": "adrian",
+            "email": "adrianfd@gmail.com",
+            "senha": "$2y$10$Tqk0AY6m6UOZynpYQ0i.B.7CGTOfCHeyBiEvEJOelAIJBFOKXAU7K",
+            "tarefas": []
+        },
+        {
+            "id": 4,
+            "nome": "adrian",
+            "email": "adrian@gmail.com",
+            "senha": "$2y$10$3ejukzIfX0D0nM9KTlZu0OPSC\/qN0mFzAuJqm8nC1hHoqgXf\/jzU6",
+            "tarefas": [
+                {
+                    "id": 2,
+                    "nome": "rewrw",
+                    "descricao": "fasdf",
+                    "prioridade": "alta",
+                    "prazo": "2027-01-01",
+                    "situacao": "pendente"
+                },
+                {
+                    "id": 3,
+                    "nome": "rewr",
+                    "descricao": "fsf",
+                    "prioridade": "media",
+                    "prazo": "2026-12-23",
+                    "situacao": "pendente"
+                }
+            ]
+        },
+        {
+            "id": 5,
+            "nome": "adrian",
+            "email": "adrianf11d@gmail.com",
+            "senha": "$2y$10$lfPMTofTvaFl9.y8YCf7h.7Eg3AisYho.oZRwY8wXb8V29PZ7h50G",
+            "tarefas": [
+                {
+                    "id": 3,
+                    "nome": "fdsf",
+                    "descricao": "estudar front",
+                    "prioridade": "alta",
+                    "prazo": "2026-12-30",
+                    "situacao": "concluida"
+                }
+            ]
         }
-    }
+    ]
 }
