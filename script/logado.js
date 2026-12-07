@@ -382,8 +382,8 @@ const verificarSessao = async () => {
         })
         .then((texto) => {
             console.log("Resposta do PHP: ", texto);
-            const dados = JSON.parse(resposta);
-            if (resposta.sucesso) {
+            const dados = JSON.parse(texto);
+            if (dados.sucesso) {
                 document.querySelector("#userName").textContent = "Olá, " + dados.usuario + "!";
                 return;
             }
