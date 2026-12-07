@@ -201,7 +201,7 @@ const imprimeForm = () => {
         })
             .then((resposta) => {
                 if (!resposta.ok) {
-                    console.error("Erro HTTP: ", resposta.status);
+                    throw new Error("Erro HTTP: "+resposta.status);
                 }
                 return resposta.text();
             })

@@ -260,7 +260,7 @@ const verificarSessao = async () => {
     })
         .then((resposta) => {
             if (!resposta.ok) {
-                console.error("Erro HTTP: ", resposta.status);
+                throw new Error("Erro HTTP: "+resposta.status);
             }
             return resposta.text();
         })
@@ -270,7 +270,12 @@ const verificarSessao = async () => {
             console.log(resultado);
             if (resultado.sucesso) {
                 window.location.href = "pages/usuarioLogado.html";
+                return;
             }
+            console.log(resultado.mensagem);
+        })
+        .catch((erro)=>{
+            console.error(erro);
         })
 }
 const alterarTema = (tema) => {

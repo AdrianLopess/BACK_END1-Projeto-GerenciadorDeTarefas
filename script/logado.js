@@ -370,7 +370,7 @@ const imprimeHeader = () => {
 
 }
 const verificarSessao = async () => {
-    const resposta = await fetch("../php/verificarSessao.php", {
+    fetch("../php/verificarSessao.php", {
         credentials: "same-origin"
     })
         .then((resposta) => {
@@ -387,10 +387,10 @@ const verificarSessao = async () => {
                 document.querySelector("#userName").textContent = "Olá, " + dados.usuario + "!";
                 return;
             }
-            window.location.href = "../index.html";
         })
         .catch((erro)=>{
-            console.error(erro);
+            console.error(erro+"\nRedirecionando para a pagina inicial....");
+            setTimeout(()=>{window.location.href = "../index.html"}, 5000);
         })
 }
 const alterarTema = (tema) => {
